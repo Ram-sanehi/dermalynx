@@ -23,6 +23,11 @@ from reportlab.lib import colors
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 import json
 import asyncio
+import pydantic
+from bson import ObjectId
+
+# Fix MongoDB ObjectId serialization for FastAPI
+pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
