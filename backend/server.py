@@ -232,18 +232,15 @@ Be professional, clear, and helpful. Focus on patient education.
 Respond ONLY with valid JSON."""
     
     try:
-        response = chat(
+        chat_client = LlmChat(
             api_key=EMERGENT_LLM_KEY,
-            model="gpt-4o-mini",
-            messages=[
-                {"role": "system", "content": "You are a medical AI assistant. Always respond with valid JSON only."},
-                {"role": "user", "content": prompt}
-            ],
-            temperature=0.7,
-            max_tokens=1500
-        )
+            session_id=f"medical_report_{disease}_{int(confidence*100)}",
+            system_message="You are a medical AI assistant. Always respond with valid JSON only."
+        ).with_model("openai", "gpt-4o-mini")
         
-        content = response['choices'][0]['message']['content']
+        user_message = UserMessage(text=prompt)
+        content = await chat_client.send_message(user_message)
+        
         # Try to extract JSON from response
         if '```json' in content:
             content = content.split('```json')[1].split('```')[0].strip()
