@@ -1,7 +1,5 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
-import { GluestackUIProvider } from '@gluestack-ui/themed';
-import { config } from '@gluestack-ui/themed/config';
 import { useUserStore } from '../store/userStore';
 import { StatusBar } from 'expo-status-bar';
 
@@ -13,7 +11,7 @@ export default function RootLayout() {
   }, []);
 
   return (
-    <GluestackUIProvider config={config}>
+    <>
       <StatusBar style="light" />
       <Stack
         screenOptions={{
@@ -37,6 +35,6 @@ export default function RootLayout() {
         <Stack.Screen name="history" options={{ title: 'Scan History' }} />
         <Stack.Screen name="profile" options={{ title: 'Profile' }} />
       </Stack>
-    </GluestackUIProvider>
+    </>
   );
 }
