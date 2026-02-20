@@ -134,7 +134,7 @@ def validate_skin_image(image_array: np.ndarray) -> Dict[str, Any]:
     has_skin = skin_ratio > 0.05  # More lenient threshold
     
     return {
-        "is_valid": not is_blurry and not is_too_dark and not is_too_bright and has_skin,
+        "is_valid": bool(not is_blurry and not is_too_dark and not is_too_bright and has_skin),
         "is_blurry": bool(is_blurry),
         "is_too_dark": bool(is_too_dark),
         "is_too_bright": bool(is_too_bright),
