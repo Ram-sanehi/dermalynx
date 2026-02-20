@@ -26,15 +26,27 @@ import asyncio
 import pydantic
 from bson import ObjectId
 
-# Fix MongoDB ObjectId serialization for FastAPI
-pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
+import pydantic
+from bson import ObjectId
+
+# Fix MongoDB ObjectId serialization for FastAPI (Pydantic v2)
+try:
+    # For Pydantic v2
+    from pydantic_core import core_schema
+    pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
+except ImportError:
+    # Fallback for Pydantic v1
+    pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
 
 # Fix numpy types serialization
 import numpy as np
-pydantic.json.ENCODERS_BY_TYPE[np.bool_] = bool
-pydantic.json.ENCODERS_BY_TYPE[np.int64] = int
-pydantic.json.ENCODERS_BY_TYPE[np.float64] = float
-pydantic.json.ENCODERS_BY_TYPE[np.ndarray] = lambda x: x.tolist()
+try:
+    pydantic.json.ENCODERS_BY_TYPE[np.bool_] = bool
+    pydantic.json.ENCODERS_BY_TYPE[np.int64] = int
+    pydantic.json.ENCODERS_BY_TYPE[np.float64] = float
+    pydantic.json.ENCODERS_BY_TYPE[np.ndarray] = lambda x: x.tolist()
+except Exception:
+    pass
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
