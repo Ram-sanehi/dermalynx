@@ -29,6 +29,13 @@ from bson import ObjectId
 # Fix MongoDB ObjectId serialization for FastAPI
 pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
 
+# Fix numpy types serialization
+import numpy as np
+pydantic.json.ENCODERS_BY_TYPE[np.bool_] = bool
+pydantic.json.ENCODERS_BY_TYPE[np.int64] = int
+pydantic.json.ENCODERS_BY_TYPE[np.float64] = float
+pydantic.json.ENCODERS_BY_TYPE[np.ndarray] = lambda x: x.tolist()
+
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
 
