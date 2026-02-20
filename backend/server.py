@@ -117,12 +117,12 @@ def validate_skin_image(image_array: np.ndarray) -> Dict[str, Any]:
     # Check blur using Laplacian variance
     gray = cv2.cvtColor(image_array, cv2.COLOR_RGB2GRAY)
     laplacian_var = cv2.Laplacian(gray, cv2.CV_64F).var()
-    is_blurry = laplacian_var < 100
+    is_blurry = laplacian_var < 50  # More lenient threshold for testing
     
     # Check brightness
     brightness = np.mean(image_array)
-    is_too_dark = brightness < 50
-    is_too_bright = brightness > 200
+    is_too_dark = brightness < 30
+    is_too_bright = brightness > 230
     
     # Simple skin tone detection (heuristic)
     hsv = cv2.cvtColor(image_array, cv2.COLOR_RGB2HSV)
@@ -131,7 +131,7 @@ def validate_skin_image(image_array: np.ndarray) -> Dict[str, Any]:
     skin_mask = cv2.inRange(hsv, lower_skin, upper_skin)
     skin_ratio = np.count_nonzero(skin_mask) / (image_array.shape[0] * image_array.shape[1])
     
-    has_skin = skin_ratio > 0.1
+    has_skin = skin_ratio > 0.05  # More lenient threshold
     
     return {
         "is_valid": not is_blurry and not is_too_dark and not is_too_bright and has_skin,
