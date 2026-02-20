@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Stack } from 'expo-router';
 import { GluestackUIProvider } from '@gluestack-ui/themed';
-import { config } from '@gluestack-ui/config';
+import { config } from '@gluestack-ui/themed/config';
 import { useUserStore } from '../store/userStore';
 import { StatusBar } from 'expo-status-bar';
 
