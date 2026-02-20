@@ -231,7 +231,7 @@ Be professional, clear, and helpful. Focus on patient education.
 Respond ONLY with valid JSON."""
     
     try:
-        response = chat_completion(
+        response = chat(
             api_key=EMERGENT_LLM_KEY,
             model="gpt-4o-mini",
             messages=[
