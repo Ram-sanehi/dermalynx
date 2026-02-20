@@ -22,35 +22,8 @@ from reportlab.lib.units import inch
 from reportlab.lib import colors
 from emergentintegrations.llm.chat import LlmChat, UserMessage
 import json
+import json
 import asyncio
-import pydantic
-from bson import ObjectId
-
-import pydantic
-from bson import ObjectId
-
-# Fix numpy types serialization in responses
-import numpy as np
-from fastapi.encoders import jsonable_encoder
-
-# Custom encoder function for problematic types
-def custom_jsonable_encoder(obj):
-    if isinstance(obj, ObjectId):
-        return str(obj)
-    elif isinstance(obj, np.bool_):
-        return bool(obj)
-    elif isinstance(obj, (np.int64, np.int32)):
-        return int(obj)
-    elif isinstance(obj, (np.float64, np.float32)):
-        return float(obj)
-    elif isinstance(obj, np.ndarray):
-        return obj.tolist()
-    return jsonable_encoder(obj)
-
-# Override FastAPI's default encoder
-import fastapi.encoders
-original_jsonable_encoder = fastapi.encoders.jsonable_encoder
-fastapi.encoders.jsonable_encoder = custom_jsonable_encoder
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
