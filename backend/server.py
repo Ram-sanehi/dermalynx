@@ -39,7 +39,7 @@ app = FastAPI()
 api_router = APIRouter(prefix="/api")
 
 # Get Emergent LLM Key
-EMERGENT_LLM_KEY = "sk-emergent-2Dc22E1D490B04d869"
+EMERGENT_LLM_KEY = os.getenv("EMERGENT_LLM_KEY", "sk-emergent-2Dc22E1D490B04d869")
 
 # ==================== MODELS ====================
 
