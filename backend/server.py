@@ -20,7 +20,7 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle
 from reportlab.lib.units import inch
 from reportlab.lib import colors
-from emergentintegrations.openai_api import chat_completion
+from emergentintegrations import chat
 import json
 
 ROOT_DIR = Path(__file__).parent
