@@ -135,10 +135,10 @@ def validate_skin_image(image_array: np.ndarray) -> Dict[str, Any]:
     
     return {
         "is_valid": not is_blurry and not is_too_dark and not is_too_bright and has_skin,
-        "is_blurry": is_blurry,
-        "is_too_dark": is_too_dark,
-        "is_too_bright": is_too_bright,
-        "has_skin": has_skin,
+        "is_blurry": bool(is_blurry),
+        "is_too_dark": bool(is_too_dark),
+        "is_too_bright": bool(is_too_bright),
+        "has_skin": bool(has_skin),
         "blur_score": float(laplacian_var),
         "brightness": float(brightness),
         "skin_ratio": float(skin_ratio)
