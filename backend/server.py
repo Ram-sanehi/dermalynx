@@ -29,24 +29,28 @@ from bson import ObjectId
 import pydantic
 from bson import ObjectId
 
-# Fix MongoDB ObjectId serialization for FastAPI (Pydantic v2)
-try:
-    # For Pydantic v2
-    from pydantic_core import core_schema
-    pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
-except ImportError:
-    # Fallback for Pydantic v1
-    pydantic.json.ENCODERS_BY_TYPE[ObjectId] = str
-
-# Fix numpy types serialization
+# Fix numpy types serialization in responses
 import numpy as np
-try:
-    pydantic.json.ENCODERS_BY_TYPE[np.bool_] = bool
-    pydantic.json.ENCODERS_BY_TYPE[np.int64] = int
-    pydantic.json.ENCODERS_BY_TYPE[np.float64] = float
-    pydantic.json.ENCODERS_BY_TYPE[np.ndarray] = lambda x: x.tolist()
-except Exception:
-    pass
+from fastapi.encoders import jsonable_encoder
+
+# Custom encoder function for problematic types
+def custom_jsonable_encoder(obj):
+    if isinstance(obj, ObjectId):
+        return str(obj)
+    elif isinstance(obj, np.bool_):
+        return bool(obj)
+    elif isinstance(obj, (np.int64, np.int32)):
+        return int(obj)
+    elif isinstance(obj, (np.float64, np.float32)):
+        return float(obj)
+    elif isinstance(obj, np.ndarray):
+        return obj.tolist()
+    return jsonable_encoder(obj)
+
+# Override FastAPI's default encoder
+import fastapi.encoders
+original_jsonable_encoder = fastapi.encoders.jsonable_encoder
+fastapi.encoders.jsonable_encoder = custom_jsonable_encoder
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / '.env')
