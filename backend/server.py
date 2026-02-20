@@ -369,20 +369,20 @@ Key guidelines:
 - Keep responses concise and actionable
 - Use simple, non-medical language when possible"""
     
-    messages = [{"role": "system", "content": system_prompt}]
-    messages.extend(conversation_history)
-    messages.append({"role": "user", "content": message})
-    
     try:
-        response = chat_completion(
-            api_key=EMERGENT_LLM_KEY,
-            model="gpt-4o-mini",
-            messages=messages,
-            temperature=0.8,
-            max_tokens=300
-        )
+        # Create a session ID from conversation history
+        session_id = f"derma_chat_{len(conversation_history)}"
         
-        return response['choices'][0]['message']['content']
+        chat_client = LlmChat(
+            api_key=EMERGENT_LLM_KEY,
+            session_id=session_id,
+            system_message=system_prompt
+        ).with_model("openai", "gpt-4o-mini")
+        
+        user_message = UserMessage(text=message)
+        response = await chat_client.send_message(user_message)
+        
+        return response
     except Exception as e:
         logging.error(f"Error in chat: {str(e)}")
         return "I apologize, but I'm having trouble responding right now. Please try again or consult with a dermatologist directly."
