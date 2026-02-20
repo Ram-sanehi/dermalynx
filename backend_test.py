@@ -16,7 +16,27 @@ BACKEND_URL = "https://skin-vision-lab.preview.emergentagent.com/api"
 
 # Test data
 TEST_USER_ID = "2e1ae29e-ac2b-4233-a25a-89b63192b046"
-TEST_IMAGE_BASE64 = "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+
+# Create a proper skin-colored test image (100x100 pixels)
+def create_skin_test_image():
+    """Create a 100x100 skin-colored test image"""
+    from PIL import Image
+    import numpy as np
+    import io
+    import base64
+    
+    # Create skin-colored image
+    img_array = np.full((100, 100, 3), [210, 180, 140], dtype=np.uint8)
+    img = Image.fromarray(img_array)
+    
+    # Convert to base64
+    buffer = io.BytesIO()
+    img.save(buffer, format='PNG')
+    buffer.seek(0)
+    img_base64 = base64.b64encode(buffer.read()).decode()
+    return f"data:image/png;base64,{img_base64}"
+
+TEST_IMAGE_BASE64 = create_skin_test_image()
 
 class DermalynxTester:
     def __init__(self):
